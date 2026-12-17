@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="description" content="Il tuo assistente personale per il web.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Personal AI Agent</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--panel2:#1d2942;--text:#eef3ff;--muted:#aab6d0;--accent:#9aa8ff;--line:#2c3956}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1c2850 0,#0b1020 52%);font:16px system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);min-height:100vh}
+main{max-width:760px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 15px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:12px;margin:10px 0 20px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#8295ff,#7c5cff);display:grid;place-items:center;font-size:25px;flex-shrink:0}
+h1{font-size:20px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:3px}.tag{margin-left:auto;border:1px solid #45614f;color:#9be3b0;border-radius:99px;padding:6px 9px;font-size:11px;white-space:nowrap}
+.card{background:rgba(21,29,49,.96);border:1px solid var(--line);border-radius:18px;padding:15px;margin:13px 0;box-shadow:0 12px 35px #0002}
+h2{font-size:15px;margin:0 0 11px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.app{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:13px;padding:12px 5px;text-align:center;text-decoration:none;font-size:12px}.app span{display:block;font-size:22px;margin-bottom:5px}
+.chat{min-height:150px;max-height:38vh;overflow:auto;display:flex;flex-direction:column;gap:9px}.bubble{max-width:91%;padding:11px 13px;border-radius:14px;line-height:1.45;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.bot{background:var(--panel2);align-self:flex-start}.user{background:#4659b9;align-self:flex-end}
+form{display:flex;gap:8px;margin-top:12px}input{min-width:0;flex:1;background:#0d1528;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:16px}
+button{cursor:pointer;border:0;border-radius:12px;background:var(--accent);color:#10162b;font-weight:700;padding:0 16px;font-size:14px}.quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.quick button,.install{background:#263451;color:var(--text);padding:9px 11px;border:1px solid var(--line);font-weight:500}
+.install{width:100%;margin-top:9px;border-radius:12px;display:none}.tiny{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:12px}
+@media(max-width:390px){.apps{grid-template-columns:repeat(2,1fr)}.tag{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">✦</div><div><h1>PERSONAL AI AGENT</h1><div class="sub">Assistente web · versione iniziale per Android</div></div><div class="tag">PROTOTIPO</div></header>
+<section class="card">
+<h2>Il tuo assistente</h2>
+<div class="muted">Scrivi un comando in italiano. In questa versione posso aprire servizi e ricerche nel browser. Non posso ancora controllare i pulsanti interni dei siti o usare i tuoi account al posto tuo.</div>
+</section>
+<section class="card">
+<h2>Servizi rapidi</h2>
+<div class="apps">
+<a class="app" href="https://open.spotify.com/" target="_blank" rel="noopener"><span>🎵</span>Spotify</a>
+<a class="app" href="https://www.instagram.com/" target="_blank" rel="noopener"><span>📷</span>Instagram</a>
+<a class="app" href="https://web.whatsapp.com/" target="_blank" rel="noopener"><span>💬</span>WhatsApp Web</a>
+<a class="app" href="https://www.youtube.com/" target="_blank" rel="noopener"><span>▶️</span>YouTube</a>
+<a class="app" href="https://www.google.com/" target="_blank" rel="noopener"><span>🔎</span>Google</a>
+<a class="app" href="https://mail.google.com/" target="_blank" rel="noopener"><span>✉️</span>Gmail</a>
+</div>
+</section>
+<section class="card">
+<h2>Chat dei comandi</h2>
+<div class="chat" id="chat" aria-live="polite">
+<div class="bubble bot">Ciao! Prova con:\n• Apri Spotify\n• Cerca su Google: idee regalo\n• Cerca su YouTube: musica per studiare\n\nPer ora apro siti e ricerche. Non inserire password qui.</div>
+</div>
+<form id="form"><input id="command" autocomplete="off" placeholder="Cosa vuoi che faccia?" aria-label="Comando"><button type="submit">Invia</button></form>
+<div class="quick">
+<button type="button" data-cmd="Apri Spotify">Spotify</button>
+<button type="button" data-cmd="Apri Instagram">Instagram</button>
+<button type="button" data-cmd="Cerca su Google: novità tecnologia">Ricerca Google</button>
+</div>
+<button class="install" id="install">＋ Installa sul dispositivo</button>
+<div class="tiny">Nota: l'installazione richiede che questa web app sia pubblicata su un indirizzo HTTPS. Il pacchetto contiene i file necessari, ma non è ancora pubblicato online.</div>
+</section>
+<footer>Versione 0.2 · Progettata per tablet e smartphone Android</footer>
+</main>
+<script>
+const sites={spotify:"https://open.spotify.com/",instagram:"https://www.instagram.com/",whatsapp:"https://web.whatsapp.com/",youtube:"https://www.youtube.com/",google:"https://www.google.com/",gmail:"https://mail.google.com/"};
+const chat=document.getElementById("chat");
+function say(t,c){let d=document.createElement("div");d.className="bubble "+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function act(raw){
+ const s=raw.trim();if(!s)return;say(s,"user");const l=s.toLowerCase();
+ let m=l.match(/^(?:cerca su google|cerca su youtube|cerca su spotify|cerca)\s*:\s*(.+)$/i);
+ if(m){let q=m[1].trim(),url=l.startsWith("cerca su youtube")?"https://www.youtube.com/results?search_query=":l.startsWith("cerca su spotify")?"https://open.spotify.com/search/":"https://www.google.com/search?q=";say("Avvio la ricerca per: "+q,"bot");window.open(url+encodeURIComponent(q),"_blank","noopener");return}
+ let k=Object.keys(sites).find(x=>l.includes(x));
+ if(k&&(l.includes("apri")||l.includes("vai")||l===k)){say("Apro "+k+". Se richiesto, accedi direttamente sul sito.","bot");window.open(sites[k],"_blank","noopener");return}
+ say("Per ora capisco questi comandi: “apri Spotify/Instagram/WhatsApp/YouTube/Google/Gmail” e “cerca su Google: …” (oppure su YouTube e Spotify). Le azioni dentro gli account arriveranno solo con un sistema di automazione compatibile e sicuro.","bot")
+}
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();let i=document.getElementById("command");act(i.value);i.value=""});
+document.querySelectorAll("[data-cmd]").forEach(b=>b.addEventListener("click",()=>act(b.dataset.cmd)));
+let installPrompt;const ib=document.getElementById("install");
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;ib.style.display="block"});
+ib.addEventListener("click",async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;ib.style.display="none"});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>

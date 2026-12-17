@@ -1,0 +1,11 @@
+{
+  "name": "Personal AI Agent",
+  "short_name": "AI Agent",
+  "description": "Assistente web personale",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#111827",
+  "icons": []
+}
